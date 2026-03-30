@@ -1,0 +1,180 @@
+/* Reset CSS cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #101828;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.header p {
+    color: #667085;
+    font-size: 18px;
+}
+
+/* Form Layout */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #D0D5DD;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #007AFF;
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+/* Checkbox & Terms */
+.terms-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #344054;
+}
+
+.terms-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.terms-group a {
+    color: #007AFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.terms-group a {
+    text-decoration: underline;
+}
+
+/* Button */
+.btn-submit {
+    background-color: #007AFF;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: #0062CC;
+}
+
+/* Footer link */
+.footer-text {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 14px;
+    color: #344054;
+}
+
+.footer-text a {
+    color: #007AFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+/* Responsive cho Mobile dựa trên thông số Figma */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start; /* Để form bắt đầu từ trên cùng nếu màn hình ngắn */
+        background-color: #ffffff;
+    }
+
+    .register-container {
+        max-width: 450px; /* Khớp với thông số Fixed Width trong Figma */
+        width: 100%;
+        padding: 64px 20px; /* Top/Bottom 64px theo Layout Figma */
+        margin: 0 auto;
+    }
+
+    .register-form {
+        gap: 24px; /* Khớp với Gap 24px trong Figma */
+    }
+
+    /* Quan trọng: Chuyển hàng ngang thành hàng dọc */
+    .form-row {
+        grid-template-columns: 1fr; /* Chuyển từ 2 cột sang 1 cột */
+        gap: 24px; /* Giữ nguyên gap đồng nhất */
+    }
+
+    .header {
+        margin-bottom: 32px;
+    }
+
+    .header h1 {
+        font-size: 28px; /* Điều chỉnh font size nhỏ lại một chút cho cân đối trên mobile */
+    }
+
+    .btn-submit {
+        padding: 14px; /* Tăng diện tích chạm (tap target) cho người dùng mobile */
+        font-size: 16px;
+    }
+}

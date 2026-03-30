@@ -1,0 +1,198 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #101828;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 480px; /* Độ rộng tối ưu cho form login */
+    padding: 40px 20px;
+}
+
+/* Header */
+.login-header {
+    margin-bottom: 40px;
+}
+
+.login-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+}
+
+.login-header p {
+    color: #667085;
+    font-size: 16px;
+}
+
+/* Form Styles */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #D0D5DD;
+    border-radius: 10px;
+    font-size: 16px;
+    background-color: #F9FAFB; /* Nền nhạt cho input giống thiết kế */
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #2563EB;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Utils: Remember & Forgot */
+.form-utils {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475467;
+}
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+.btn-login {
+    background-color: #2563EB; /* Màu xanh đậm như ảnh */
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 8px;
+}
+
+.btn-login:hover {
+    background-color: #1D4ED8;
+}
+
+/* Signup Link */
+.signup-redirect {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 14px;
+    color: #475467;
+}
+
+.signup-redirect a {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-redirect a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile */
+/* Tối ưu cho Mobile dựa trên thông số Figma mới nhất */
+@media (max-width: 480px) {
+    body {
+        background-color: #ffffff;
+        align-items: flex-start; /* Để form bắt đầu từ trên nếu màn hình quá ngắn */
+    }
+
+    .login-container {
+        /* Figma chỉ định Fixed Width 450px */
+        width: 100%;
+        max-width: 450px;
+        
+        /* Figma: Height Hug (540px) - Trong CSS ta để min-height hoặc để tự co giãn */
+        min-height: 540px; 
+        
+        /* Figma: Padding Top/Bottom 64px */
+        padding: 64px 24px; 
+        margin: 0 auto;
+        
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-header {
+        /* Figma: Gap giữa các section là 24px */
+        margin-bottom: 24px;
+    }
+
+    .login-header h1 {
+        font-size: 28px; /* Thu nhỏ tiêu đề một chút cho Mobile */
+    }
+
+    .login-form {
+        /* Figma: Gap 24px giữa các thành phần trong form */
+        display: flex;
+        flex-direction: column;
+        gap: 24px; 
+    }
+
+    .form-group input {
+        padding: 14px 16px; /* Tăng chiều cao input để dễ chạm trên mobile */
+        font-size: 16px;
+    }
+
+    .btn-login {
+        padding: 16px;
+        font-size: 16px;
+        margin-top: 0; /* Reset margin vì đã có Gap của form */
+    }
+
+    .signup-redirect {
+        margin-top: 24px; /* Đồng nhất khoảng cách gap */
+    }
+}
