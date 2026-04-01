@@ -1,53 +1,54 @@
-/* Reset CSS */
+/* --- 1. RESET & BASE --- */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Đảm bảo kích thước phần tử bao gồm cả padding và border */
 }
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    color: #101828;
+    display: flex;             /* Sử dụng Flexbox để căn giữa Form */
+    align-items: center;       /* Căn giữa theo chiều dọc */
+    justify-content: center;    /* Căn giữa theo chiều ngang */
+    min-height: 100vh;         /* Chiều cao tối thiểu toàn màn hình */
+    color: #101828;            /* Màu chữ đen xám chủ đạo */
 }
 
+/* --- 2. LAYOUT CONTAINER --- */
 .login-container {
     width: 100%;
-    max-width: 480px; /* Độ rộng tối ưu cho form login */
+    max-width: 480px;          /* Độ rộng tối ưu để form không bị quá to trên desktop */
     padding: 40px 20px;
 }
 
-/* Header */
+/* --- 3. TIÊU ĐỀ (HEADER) --- */
 .login-header {
-    margin-bottom: 40px;
+    margin-bottom: 40px;       /* Khoảng cách lớn để tách biệt phần giới thiệu và form */
 }
 
 .login-header h1 {
     font-size: 36px;
     font-weight: 700;
     margin-bottom: 12px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.02em;   /* Khoảng cách chữ hẹp lại một chút cho hiện đại */
 }
 
 .login-header p {
-    color: #667085;
+    color: #667085;            /* Màu xám nhạt cho phần mô tả */
     font-size: 16px;
 }
 
-/* Form Styles */
+/* --- 4. CẤU TRÚC FORM --- */
 .login-form {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
+    flex-direction: column;    /* Xếp các nhóm input theo hàng dọc */
+    gap: 24px;                 /* Khoảng cách đồng nhất giữa các ô nhập liệu */
 }
 
 .form-group {
     display: flex;
-    flex-direction: column;
+    flex-direction: column;    /* Label nằm trên Input */
     gap: 8px;
 }
 
@@ -61,23 +62,24 @@ body {
     width: 100%;
     padding: 12px 16px;
     border: 1px solid #D0D5DD;
-    border-radius: 10px;
+    border-radius: 10px;       /* Bo góc 10px mềm mại hơn style 8px thông thường */
     font-size: 16px;
-    background-color: #F9FAFB; /* Nền nhạt cho input giống thiết kế */
+    background-color: #F9FAFB; /* Nền nhạt giúp input nổi bật khi chưa focus */
     outline: none;
-    transition: all 0.2s ease;
+    transition: all 0.2s ease; /* Hiệu ứng mượt khi thay đổi trạng thái */
 }
 
+/* Trạng thái khi click vào ô nhập liệu */
 .form-group input:focus {
-    border-color: #2563EB;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    border-color: #2563EB;     /* Đổi viền sang màu xanh thương hiệu */
+    background-color: #ffffff; /* Chuyển nền về trắng để tập trung nhập liệu */
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); /* Hiệu ứng đổ bóng mờ xung quanh */
 }
 
-/* Utils: Remember & Forgot */
+/* --- 5. TIỆN ÍCH FORM (NHỚ TÀI KHOẢN & QUÊN MK) --- */
 .form-utils {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* Đẩy 2 thành phần về 2 phía đối diện */
     align-items: center;
     font-size: 14px;
 }
@@ -102,12 +104,12 @@ body {
 }
 
 .forgot-password:hover {
-    text-decoration: underline;
+    text-decoration: underline; /* Chỉ gạch chân khi di chuột qua */
 }
 
-/* Login Button */
+/* --- 6. NÚT ĐĂNG NHẬP --- */
 .btn-login {
-    background-color: #2563EB; /* Màu xanh đậm như ảnh */
+    background-color: #2563EB;
     color: white;
     padding: 14px;
     border: none;
@@ -120,10 +122,10 @@ body {
 }
 
 .btn-login:hover {
-    background-color: #1D4ED8;
+    background-color: #1D4ED8; /* Màu đậm hơn khi tương tác */
 }
 
-/* Signup Link */
+/* --- 7. ĐIỀU HƯỚNG ĐĂNG KÝ (FOOTER) --- */
 .signup-redirect {
     text-align: center;
     margin-top: 32px;
@@ -141,58 +143,27 @@ body {
     text-decoration: underline;
 }
 
-/* Mobile */
-/* Tối ưu cho Mobile dựa trên thông số Figma mới nhất */
+/* --- 8. PHẢN HỒI MOBILE (RESPONSIVE) --- */
 @media (max-width: 480px) {
     body {
-        background-color: #ffffff;
-        align-items: flex-start; /* Để form bắt đầu từ trên nếu màn hình quá ngắn */
+        align-items: flex-start; /* Ưu tiên hiển thị từ đỉnh màn hình trên mobile */
     }
 
     .login-container {
-        /* Figma chỉ định Fixed Width 450px */
-        width: 100%;
-        max-width: 450px;
-        
-        /* Figma: Height Hug (540px) - Trong CSS ta để min-height hoặc để tự co giãn */
-        min-height: 540px; 
-        
-        /* Figma: Padding Top/Bottom 64px */
-        padding: 64px 24px; 
+        max-width: 450px;      /* Cố định theo thông số thiết kế Figma */
+        padding: 64px 24px;    /* Tăng padding trên dưới cho thoáng không gian */
         margin: 0 auto;
-        
-        display: flex;
-        flex-direction: column;
-    }
-
-    .login-header {
-        /* Figma: Gap giữa các section là 24px */
-        margin-bottom: 24px;
     }
 
     .login-header h1 {
-        font-size: 28px; /* Thu nhỏ tiêu đề một chút cho Mobile */
-    }
-
-    .login-form {
-        /* Figma: Gap 24px giữa các thành phần trong form */
-        display: flex;
-        flex-direction: column;
-        gap: 24px; 
+        font-size: 28px;       /* Thu nhỏ tiêu đề để tránh bị tràn dòng */
     }
 
     .form-group input {
-        padding: 14px 16px; /* Tăng chiều cao input để dễ chạm trên mobile */
-        font-size: 16px;
+        padding: 14px 16px;    /* Tăng kích thước input để dễ thao tác cảm ứng */
     }
 
     .btn-login {
-        padding: 16px;
-        font-size: 16px;
-        margin-top: 0; /* Reset margin vì đã có Gap của form */
-    }
-
-    .signup-redirect {
-        margin-top: 24px; /* Đồng nhất khoảng cách gap */
+        padding: 16px;         /* Tăng diện tích nhấn cho nút bấm */
     }
 }

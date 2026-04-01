@@ -9,49 +9,59 @@
 </head>
 <body>
 
-    <div class="register-container">
+    <div class="register-container" id="registerForm">
         <div class="header">
             <h1>Đăng ký tài khoản</h1>
             <p>Đăng ký tài khoản để sử dụng dịch vụ</p>
         </div>
 
         <form class="register-form">
-            
+
             <div class="form-row">
                 <div class="form-group">
                     <label>Họ và tên đệm</label>
                     <input type="text" placeholder="">
+                    <small class="error-msg"></small>
                 </div>
                 <div class="form-group">
                     <label>Tên</label>
                     <input type="text" placeholder="">
+                    <small class="error-msg"></small>
                 </div>
             </div>
 
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" placeholder="you@company.com">
+                <small class="error-msg"></small>
             </div>
 
             <div class="form-group">
                 <label>Mật khẩu</label>
                 <input type="password" placeholder="">
+                <small class="error-msg"></small>
             </div>
 
             <div class="form-group">
                 <label>Xác nhận mật khẩu</label>
                 <input type="password" placeholder="">
+                <small class="error-msg"></small>
             </div>
 
-            <div class="terms-group">
-                <input type="checkbox" id="terms">
-                <label for="terms">
-                    Bạn đồng ý với <a href="#">chính sách và điều khoản</a>
-                </label>
+            <div class="terms-group" style="display: flex; flex-direction: column; align-items: flex-start; gap: 5px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="terms">
+                    <label for="terms" style="margin: 0; cursor: pointer;">
+                        Bạn đồng ý với <a href="#" style="text-decoration: none; color: #007bff;">chính sách và điều khoản</a>
+                    </label>
+                </div>
+                
+                <small class="error-msg" style="display: block; color: #e74c3c; font-size: 14px; min-height: 20px;"></small>
             </div>
 
             <button type="submit" class="btn-submit">Đăng ký</button>
         </form>
+
 
         <p class="footer-text">
             <b>
@@ -60,5 +70,6 @@
         </p>
     </div>
 
+    <script src="../js/register.js"></script>
 </body>
 </html>

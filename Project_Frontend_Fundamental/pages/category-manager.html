@@ -6,6 +6,7 @@
     <title>Quản lý danh mục</title>
     <link rel="stylesheet" href="../css/category-manager.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
@@ -15,9 +16,9 @@
                 <span style="background: #F6F8F9;">Ecommerce</span>
             </div>
             <nav class="menu">
-                <a href="#"><i class="fa-solid fa-chart-line"></i> Thống kê</a>
-                <a href="category-manager.html" class="active"><i class="fa-solid fa-layer-group"></i> Danh mục</a>
-                <a href="dashboard.html"><i class="fa-solid fa-box"></i> Sản phẩm</a>
+                <a href="dashboard.html"><i class="fa-solid fa-house"></i> Thống kê</a>
+                <a href="category-manager.html" class="active"><i class="fa-regular fa-copy"></i> Danh mục</a>
+                <a href="product-manager.html"><i class="fa-solid fa-folder"></i> Sản phẩm</a>
             </nav>
         </aside>
 
@@ -25,7 +26,7 @@
             <header class="header">
                 <div class="user-info">
                     <i class="fa-regular fa-bell"></i>
-                    <img src="https://via.placeholder.com/35" alt="Avatar" class="avatar">
+                    <img src="../assets/images/image.png" alt="Avatar" class="avatar">
                 </div>
             </header>
 
@@ -38,9 +39,9 @@
                 <div class="filter-bar">
                     <div class="select-wrapper">
                         <select class="status-select">
+                            <option>Tất cả</option>
                             <option>Đang hoạt động</option>
                             <option>Ngừng hoạt động</option>
-                            <option>Tất cả</option>
                         </select>
                     </div>
                     <div class="search-box">
@@ -49,38 +50,90 @@
                     </div>
                 </div>
 
-                <div class="table-container">
-                    <table class="category-table">
-                        <thead>
-                            <tr>
-                                <th>Mã danh mục <i class="fa-solid fa-arrow-down-long"></i></th>
-                                <th>Tên danh mục <i class="fa-solid fa-arrow-down-long"></i></th>
-                                <th style="text-align: center;">Trạng thái</th>
-                                <th style="text-align: right;">Chức năng</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>DM001</td>
-                                <td class="category-name">Quần áo</td>
-                                <td style="text-align: center;"><span class="status active">● Đang hoạt động</span></td>
-                                <td class="actions">
-                                    <i class="fa-solid fa-trash btn-delete"></i>
-                                    <i class="fa-solid fa-pencil btn-edit"></i>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>DM002</td>
-                                <td class="category-name">Kính mắt</td>
-                                <td style="text-align: center;"><span class="status inactive">● Ngừng hoạt động</span></td>
-                                <td class="actions">
-                                    <i class="fa-solid fa-trash btn-delete"></i>
-                                    <i class="fa-solid fa-pencil btn-edit"></i>
-                                </td>
-                            </tr>
-                            </tbody>
-                    </table>
-                </div>
+                 <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mã danh mục <i class="fa-solid fa-arrow-down-long sort-icon"></i></th>
+                            <th>Tên danh mục <i class="fa-solid fa-arrow-down-long sort-icon"></i></th>
+                            <th>Trạng thái</th>
+                            <th style="text-align: center;">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>DM001</b></td>
+                            <td><strong>Quần áo</strong></td>
+                            <td><span class="status active">● Đang hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>DM002</b></td>
+                            <td><strong>Kính mắt</strong></td>
+                            <td><span class="status inactive">● Ngừng hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>DM003</b></td>
+                            <td><strong>Giày dép</strong></td>
+                            <td><span class="status active">● Đang hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>DM004</b></td>
+                            <td><strong>Thời trang nam</strong></td>
+                            <td><span class="status inactive">● Ngừng hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>DM005</b></td>
+                            <td><strong>Thời trang nữ</strong></td>
+                            <td><span class="status inactive">● Ngừng hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>DM006</b></td>
+                            <td><strong>Hoa quả</strong></td>
+                            <td><span class="status inactive">● Ngừng hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>DM007</b></td>
+                            <td><strong>Rau</strong></td>
+                            <td><span class="status active">● Đang hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><b>MD008</b></td>
+                            <td><strong>Điện thoại</strong></td>
+                            <td><span class="status inactive">● Ngừng hoạt động</span></td>
+                            <td class="actions">
+                                <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
+                                <i><img src="../assets/icons/ButChi.png" width="25px"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
 
                 <div class="pagination">
                     <button><i class="fa-solid fa-chevron-left"></i></button>

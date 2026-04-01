@@ -15,15 +15,17 @@
             <p>Đăng nhập tài khoản để sử dụng hệ thống quản lý.</p>
         </div>
 
-        <form class="login-form">
+        <form class="login-form" id="loginForm">
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" placeholder="Nhập email của bạn">
+                <small class="error-msg"></small>
             </div>
 
             <div class="form-group">
                 <label for="password">Mật khẩu</label>
                 <input type="password" id="password" placeholder="Nhập mật khẩu">
+                <small class="error-msg"></small>
             </div>
 
             <div class="form-utils">
@@ -43,5 +45,6 @@
         </p>
     </div>
 
+    <script src="../js/login.js"></script>
 </body>
 </html>

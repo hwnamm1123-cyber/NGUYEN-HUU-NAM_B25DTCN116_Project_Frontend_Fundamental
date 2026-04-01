@@ -1,25 +1,35 @@
-// Lấy các phần tử
-const btnAddProduct = document.querySelector('.btn-add'); // Nút "Thêm mới sản phẩm"
-const productModal = document.getElementById('productModal');
-const btnCloseX = document.getElementById('closeModal');
-const btnCancel = document.getElementById('btnCancelProduct');
+/**
+ * Quản lý Dashboard & Đăng xuất
+ * Student: Nguyễn Hữu Nam
+ */
 
-// Hàm mở Modal
-btnAddProduct.addEventListener('click', () => {
-    productModal.classList.add('active');
-});
+document.addEventListener('DOMContentLoaded', () => {
+    const avatarTrigger = document.getElementById('avatarTrigger');
+    const logoutMenu = document.getElementById('logoutMenu');
+    const btnLogout = document.getElementById('btnLogout');
 
-// Hàm đóng Modal (Dùng cho cả nút X và nút Hủy)
-const closeModal = () => {
-    productModal.classList.remove('active');
-};
+    // 1. Click vào Avatar để bật/tắt Menu Log out
+    avatarTrigger.addEventListener('click', (e) => {
+        e.stopPropagation(); // Ngăn sự kiện nổi bọt
+        logoutMenu.classList.toggle('show');
+    });
 
-btnCloseX.addEventListener('click', closeModal);
-btnCancel.addEventListener('click', closeModal);
+    // 2. Click ra ngoài vùng avatar thì tự động đóng menu
+    document.addEventListener('click', () => {
+        logoutMenu.classList.remove('show');
+    });
 
-// Đóng khi click ra ngoài vùng trắng của Modal
-window.addEventListener('click', (e) => {
-    if (e.target === productModal) {
-        closeModal();
-    }
+    // 3. Xử lý logic Đăng xuất
+    btnLogout.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const confirmLogout = confirm("Bạn có chắc chắn muốn đăng xuất không?");
+        if (confirmLogout) {
+            // Xóa thông tin người dùng hiện tại (nhưng giữ lại rememberedEmail nếu có)
+            localStorage.removeItem('currentUser');
+            
+            // Chuyển hướng về trang đăng nhập kèm thông báo
+            window.location.href = '../pages/login.html';
+        }
+    });
 });

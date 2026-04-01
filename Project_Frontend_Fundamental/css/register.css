@@ -1,30 +1,31 @@
-/* Reset CSS cơ bản */
+/* --- 1. RESET & CÀI ĐẶT CHUNG --- */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng kích thước thực tế của phần tử */
 }
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    color: #101828;
+    display: flex;             /* Sử dụng Flexbox để căn giữa toàn bộ form */
+    align-items: center;       /* Căn giữa theo chiều dọc */
+    justify-content: center;    /* Căn giữa theo chiều ngang */
+    min-height: 100vh;         /* Chiều cao tối thiểu bằng toàn màn hình */
+    color: #101828;            /* Màu chữ chủ đạo (Đen xám) */
 }
 
+/* --- 2. LAYOUT CONTAINER --- */
 .register-container {
     width: 100%;
-    max-width: 480px;
+    max-width: 480px;          /* Giới hạn độ rộng tối đa của form trên Desktop */
     padding: 20px;
 }
 
-/* Header */
+/* --- 3. TIÊU ĐỀ (HEADER) --- */
 .header {
-    text-align: center;
-    margin-bottom: 32px;
+    text-align: center;        /* Căn giữa nội dung văn bản */
+    margin-bottom: 32px;       /* Khoảng cách dưới so với Form */
 }
 
 .header h1 {
@@ -34,27 +35,27 @@ body {
 }
 
 .header p {
-    color: #667085;
+    color: #667085;            /* Màu chữ phụ (Xám nhạt) */
     font-size: 18px;
 }
 
-/* Form Layout */
+/* --- 4. CẤU TRÚC FORM --- */
 .register-form {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: column;    /* Các nhóm input xếp chồng lên nhau */
+    gap: 20px;                 /* Khoảng cách đều giữa các ô nhập liệu */
 }
 
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: grid;             /* Chia cột cho Họ và Tên */
+    grid-template-columns: 1fr 1fr; /* Hai cột có độ rộng bằng nhau */
     gap: 16px;
 }
 
 .form-group {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-direction: column;    /* Label nằm trên Input */
+    gap: 6px;                  /* Khoảng cách nhỏ giữa Label và Input */
 }
 
 .form-group label {
@@ -66,22 +67,23 @@ body {
 .form-group input {
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid #D0D5DD;
-    border-radius: 8px;
+    border: 1px solid #D0D5DD; /* Màu viền mặc định */
+    border-radius: 8px;        /* Bo góc theo style Figma hiện đại */
     font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;             /* Bỏ viền mặc định của trình duyệt */
+    transition: all 0.2s;      /* Tạo hiệu ứng mượt khi click vào ô */
 }
 
+/* Hiệu ứng khi người dùng click vào ô nhập liệu */
 .form-group input:focus {
-    border-color: #007AFF;
-    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+    border-color: #007AFF;     /* Đổi viền sang màu xanh */
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1); /* Tạo viền mờ xung quanh (Halo effect) */
 }
 
-/* Checkbox & Terms */
+/* --- 5. ĐIỀU KHOẢN (TERMS) --- */
 .terms-group {
     display: flex;
-    align-items: center;
+    align-items: center;       /* Checkbox và text nằm thẳng hàng ngang */
     gap: 8px;
     font-size: 14px;
     color: #344054;
@@ -90,20 +92,21 @@ body {
 .terms-group input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    cursor: pointer;
+    cursor: pointer;           /* Hiển thị hình bàn tay khi di chuột vào */
 }
 
 .terms-group a {
     color: #007AFF;
+    /* text-decoration: underline; Gạch chân để phân biệt link */
     text-decoration: none;
     font-weight: 600;
 }
 
-.terms-group a {
+.terms-group a:hover {
     text-decoration: underline;
 }
 
-/* Button */
+/* --- 6. NÚT ĐĂNG KÝ --- */
 .btn-submit {
     background-color: #007AFF;
     color: white;
@@ -113,20 +116,19 @@ body {
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s;
     margin-top: 10px;
+    transition: background-color 0.3s;
 }
 
 .btn-submit:hover {
-    background-color: #0062CC;
+    background-color: #0062CC; /* Màu xanh đậm hơn khi di chuột qua */
 }
 
-/* Footer link */
+/* --- 7. LIÊN KẾT CHÂN FORM --- */
 .footer-text {
     text-align: center;
     margin-top: 32px;
     font-size: 14px;
-    color: #344054;
 }
 
 .footer-text a {
@@ -139,42 +141,26 @@ body {
     text-decoration: underline;
 }
 
-
-/* Mobile */
-/* Responsive cho Mobile dựa trên thông số Figma */
+/* --- 8. PHẢN HỒI MOBILE (RESPONSIVE) --- */
 @media (max-width: 480px) {
     body {
-        align-items: flex-start; /* Để form bắt đầu từ trên cùng nếu màn hình ngắn */
-        background-color: #ffffff;
+        align-items: flex-start; /* Ưu tiên hiển thị từ đầu trang trên màn hình nhỏ */
     }
 
     .register-container {
-        max-width: 450px; /* Khớp với thông số Fixed Width trong Figma */
-        width: 100%;
-        padding: 64px 20px; /* Top/Bottom 64px theo Layout Figma */
-        margin: 0 auto;
+        padding: 40px 20px;    /* Thu nhỏ padding để tiết kiệm diện tích */
     }
 
-    .register-form {
-        gap: 24px; /* Khớp với Gap 24px trong Figma */
-    }
-
-    /* Quan trọng: Chuyển hàng ngang thành hàng dọc */
     .form-row {
-        grid-template-columns: 1fr; /* Chuyển từ 2 cột sang 1 cột */
-        gap: 24px; /* Giữ nguyên gap đồng nhất */
-    }
-
-    .header {
-        margin-bottom: 32px;
+        grid-template-columns: 1fr; /* Chuyển Họ và Tên thành 2 hàng dọc */
+        gap: 24px;
     }
 
     .header h1 {
-        font-size: 28px; /* Điều chỉnh font size nhỏ lại một chút cho cân đối trên mobile */
+        font-size: 28px;       /* Giảm kích cỡ chữ tiêu đề cho phù hợp mobile */
     }
 
     .btn-submit {
-        padding: 14px; /* Tăng diện tích chạm (tap target) cho người dùng mobile */
-        font-size: 16px;
+        padding: 14px;         /* Tăng độ rộng nút để dễ bấm bằng tay */
     }
 }
