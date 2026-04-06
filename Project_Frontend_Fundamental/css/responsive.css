@@ -1,0 +1,51 @@
+/* --- 8. PHẢN HỒI MOBILE (RESPONSIVE) --- */
+@media (max-width: 480px) {
+    /* Thiết lập chung cho toàn bộ trang */
+    body {
+        align-items: flex-start; /* Hiển thị từ đỉnh màn hình để tránh bị cắt nội dung */
+        padding: 20px 0;         /* Thêm chút khoảng cách trên dưới cho thoáng */
+    }
+
+    /* Gộp các container của Login và Register */
+    .login-container, 
+    .register-container {
+        width: 95%;              /* Đảm bảo không bị dính sát mép màn hình */
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 40px 20px;      /* Padding vừa đủ để nội dung không bị ngộp */
+    }
+
+    /* Tiêu đề chung cho cả 2 trang */
+    .header h1, 
+    .login-header h1 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    /* Xử lý hàng (Họ và Tên) trong Register thành cột dọc */
+    .form-row {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+    /* Tối ưu các ô Input để dễ thao tác cảm ứng */
+    .form-group input {
+        padding: 14px 16px;
+        font-size: 16px;         /* Tránh việc iOS tự động zoom khi focus vào input */
+    }
+
+    /* Tối ưu nút bấm (Submit/Login) */
+    .btn-submit, 
+    .btn-login {
+        padding: 16px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* Điều chỉnh khoảng cách các tiện ích (Ghi nhớ, Quên pass) */
+    .form-utils {
+        flex-direction: column;  /* Chuyển thành hàng dọc nếu chữ quá dài */
+        gap: 15px;
+        align-items: flex-start;
+    }
+}

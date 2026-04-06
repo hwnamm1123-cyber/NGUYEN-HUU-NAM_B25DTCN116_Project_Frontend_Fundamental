@@ -39,12 +39,21 @@
                     <select class="status-select">
                         <option>Lọc theo danh mục</option>
                     </select>
-                    <select class="status-select">
+
+                    <!-- <select class="status-select">
                         <option>Lọc theo trạng thái</option>
                         <option>Tất cả</option>
                         <option>Đang hoạt động</option>
                         <option>Ngừng hoạt động</option>
-                    </select>
+                    </select> -->
+                    <div class="filter-box">
+                        <select id="statusFilter" class="status-select">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                    
                     <div class="search-box">
                         <input type="text" placeholder="Tìm kiếm sản phẩm theo tên">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -65,8 +74,8 @@
                                 <th style="width: 13%; text-align: center;">Chức năng</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
+                        <tbody id="list-products">
+                            <!-- <tr>
                                 <td><b>SP001</b></td>
                                 <td><strong>Iphone 12 Pro</strong></td>
                                 <td><strong>12.000.000 đ</strong></td>
@@ -161,7 +170,7 @@
                                     <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
                                     <i><img src="../assets/icons/ButChi.png" width="25px"></i>
                                 </td>
-                            </tr>
+                            </tr> -->
                         </tbody>
                     </table>
                 </div>
@@ -179,6 +188,41 @@
             </section>
         </main>
     </div>
+
+    <!-- xac nhan xóa -->
+    <div class="modal-confirm-overlay">
+        <div class="modal-confirm-content">
+            <div class="alert-icon">
+                <i><img src="../assets/icons/ChamThan.png" style="height: 52px; width: 52;"></i>
+            </div>
+
+            <h2 class="modal-title">Xác nhận</h2>
+
+            <p class="modal-message">
+                Bạn có chắc chắn muốn xóa sản phẩm <strong></strong> khỏi hệ thống không?
+            </p>
+
+            <div class="modal-actions">
+                <button class="btn-huy">Hủy</button>
+                <button class="btn-xoa">Xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thong bao -->
+    <div id="toast-container" class="toast-overlay">
+        <div class="toast-content success">
+            <div class="toast-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="toast-body">
+                <h3 class="toast-title">Thành công</h3>
+                <p class="toast-message">Xóa sản phẩm thành công</p>
+            </div>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+    
 
     <div class="modal-overlay" id="productModal">
         <div class="modal-content product-form">

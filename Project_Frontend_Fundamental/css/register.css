@@ -141,26 +141,110 @@ body {
     text-decoration: underline;
 }
 
-/* --- 8. PHẢN HỒI MOBILE (RESPONSIVE) --- */
-@media (max-width: 480px) {
-    body {
-        align-items: flex-start; /* Ưu tiên hiển thị từ đầu trang trên màn hình nhỏ */
-    }
+.toast-container{
+    width: 450px;
+    height: 90px;
+}
 
-    .register-container {
-        padding: 40px 20px;    /* Thu nhỏ padding để tiết kiệm diện tích */
-    }
+.toast-overlay {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: none;
+}
 
-    .form-row {
-        grid-template-columns: 1fr; /* Chuyển Họ và Tên thành 2 hàng dọc */
-        gap: 24px;
-    }
+.toast-content.success {
+    background-color: #2b3648; /* Màu nền tối như hình image_c854ea.png */
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
 
-    .header h1 {
-        font-size: 28px;       /* Giảm kích cỡ chữ tiêu đề cho phù hợp mobile */
-    }
+.toast-icon {
+    background-color: #00d26a; /* Màu xanh của icon success */
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-    .btn-submit {
-        padding: 14px;         /* Tăng độ rộng nút để dễ bấm bằng tay */
-    }
+.toast-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.toast-message {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #cbd5e0;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #718096;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+
+/* thong báo */
+
+.toast-overlay {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: none;
+}
+
+.toast-content.success {
+    background-color: #2b3648; /* Màu nền tối như hình image_c854ea.png */
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.toast-icon {
+    background-color: #00d26a; /* Màu xanh của icon success */
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.toast-message {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #cbd5e0;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #718096;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 20px;
 }

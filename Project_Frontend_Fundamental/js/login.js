@@ -1,114 +1,139 @@
-/**
- * Hệ Thống Quản Lý Đăng Nhập & Ghi Nhớ Tài Khoản
- * Student: Nguyễn Hữu Nam
- */
+// localStorage.clear()
 
 document.addEventListener('DOMContentLoaded', () => {
-    // --- 1. KHAI BÁO CÁC PHẦN TỬ DOM ---
-    const loginForm = document.querySelector('.login-form');
+    //ngăn quay lại trang đăng nhập khi đã login
+    if (localStorage.getItem('currentUser')){
+        window.location.replace('../pages/dashboard.html');
+        return;
+    }
+
+    const loginForm  = document.querySelector('.login-form');
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
     const rememberCheckbox = document.getElementById('remember');
 
-    // --- 2. TỰ ĐỘNG ĐIỀN (AUTO-FILL) NẾU ĐÃ LƯU TRƯỚC ĐÓ ---
+    //tự động điền 
     const savedEmail = localStorage.getItem('rememberedEmail');
     const savedPass = localStorage.getItem('rememberedPass');
-
-    if (savedEmail && savedPass) {
-        emailInput.value = savedEmail;      // Điền lại email từ kho lưu trữ
-        passwordInput.value = savedPass;    // Điền lại mật khẩu
-        rememberCheckbox.checked = true;    // Tự động tích vào ô Ghi nhớ
+    if (savedEmail && savedPass){
+        emailInput.value = savedEmail;
+        passwordInput.value = savedPass;
+        rememberCheckbox.checked = true;
     }
 
-    // --- 3. KHỞI TẠO VÙNG THÔNG BÁO LỖI CHUNG ---
+
+    //hiển thị thông báo khi chuyển từ trang đăng ký thành công
+    const isRegistered = localStorage.getItem('registerSuccess');
+    if (isRegistered === 'true'){
+        showSuccessToast('Đăng ký thành công! Mời bạn đăng nhặp.');
+        localStorage.removeItem('registerSuccess'); //xóa biến cờ khi f5 hoặc load lại 
+    }
+
+    //khởi tạp vùng hiển thị lỗi
     const generalError = document.createElement('div');
     generalError.className = 'general-error';
-    generalError.style.cssText = 'color: #e74c3c; font-size: 14px; margin-bottom: 15px; text-align: center; display: none; font-weight: 500;';
-    // Chèn thông báo vào phía trên khu vực nút bấm/quên mật khẩu
+    generalError.style.cssText = 'color: #e74c3c; font-size: 14px; margin-bottom: 15px; text-align: center; display: none;';
     loginForm.insertBefore(generalError, loginForm.querySelector('.form-utils'));
 
-    // --- 4. XỬ LÝ SỰ KIỆN KHI NHẤN NÚT ĐĂNG NHẬP ---
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault(); // Ngăn trang tải lại khi gửi form
 
+    //xóa lỗi khi người dùng bắt đầu gõ lại
+    [emailInput, passwordInput].forEarch(input => {
+        input.addEventListener('input', () => {
+            input.style.borderColor ='';
+            generalError.style.display = 'none';
+            const subError = input.parentElement.querySelector('.error-msg');
+            if (subError){
+                subError.style.display = 'none';
+            }
+        });
+    });
+
+    // sử lí sự kiện submit form
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
         const email = emailInput.value.trim();
         const password = passwordInput.value;
 
-        resetErrors(); // Xóa các thông báo lỗi cũ của lần nhấn trước
-        let isValid = true;
+        resetErrors();
 
-        // --- 5. KIỂM TRA ĐỂ TRỐNG (VALIDATE INPUT) ---
-        if (!email) {
-            showError(emailInput, "Email không được để trống");
-            isValid = false;
-        }
-        if (!password) {
-            showError(passwordInput, "Mật khẩu không được để trống");
-            isValid = false;
-        }
-        if (!isValid) return; // Nếu có lỗi để trống thì dừng lại ngay
+        //kiểm tra bỏ trống
+        if (!email || !password){
+            if(!email){
+                showError(emailInput, "Email không được bỏ trống");
+            }
+            if(!passwordInput){
+                showError(passwordInput, "Mật khẩu không được để trống");
+            }
 
-        // --- 6. KIỂM TRA TÀI KHOẢN TRONG LOCALSTORAGE ---
-        const users = JSON.parse(localStorage.getItem('users')) || [];
-        const userFound = users.find(u => u.email === email); // Tìm user theo email
-
-        // Trường hợp 1: Không tìm thấy email
-        if (!userFound) {
-            generalError.innerText = "Tài khoản email này không tồn tại trong hệ thống!";
-            generalError.style.display = 'block';
-            emailInput.style.borderColor = '#e74c3c';
             return;
         }
 
-        // Trường hợp 2: Sai mật khẩu
-        if (userFound.password !== password) {
-            generalError.innerText = "Mật khẩu bạn nhập không chính xác!";
+        //lấy danh sách user từ local lưu từ regi
+        const users = JSON.parse(localStorage.getItem('user')) || [];
+        const userFound = users.find(u => u.email === email);
+
+        //kiểm tra tài khoản
+        if(!userFound){
+            generalError.innerText = "Email này chưa được đăng ký!";
             generalError.style.display = 'block';
-            passwordInput.style.borderColor = '#e74c3c';
             return;
         }
 
-        // --- 7. XỬ LÝ GHI NHỚ TÀI KHOẢN (REMEMBER ME) ---
-        if (rememberCheckbox.checked) {
-            localStorage.setItem('rememberedEmail', email);    // Lưu email vào máy
-            localStorage.setItem('rememberedPass', password); // Lưu mật khẩu vào máy
+
+        //kiểm tra mật khẩu
+        if (userFound.password !== password){
+            generalError.innerText = "Mật khẩu không chính xác!";
+            generalError.style.display = 'block';
+            return;
+        }
+
+
+        //ghi nhớ mật khẩu
+        if (rememberCheckbox.checked){
+            localStorage.setItem('rememberedEmail', email);
+            localStorage.setItem('rememberedPass', password);
         } else {
-            localStorage.removeItem('rememberedEmail');       // Xóa nếu không chọn tích
+            localStorage.removeItem('rememberedEmail');
             localStorage.removeItem('rememberedPass');
         }
 
-        // --- 8. HOÀN TẤT ĐĂNG NHẬP ---
-        alert("Đăng nhập thành công!");
-        // Lưu thông tin user hiện tại vào phiên làm việc
-        localStorage.setItem('currentUser', JSON.stringify(userFound)); 
-        // Chuyển hướng sang trang quản trị
-        window.location.href = '../pages/dashboard.html'; 
+
+        //đăng nhập thành công
+        //lưu thông tin khi dăng nhập
+        localStorage.setItem('currentUser', JSON.stringify(userFound));
+
+        //biến cờ tbao chào mừng đăng nhập 
+        localStorage.setItem('registerSuccess', 'true');
+
+        //dùng replace để ngăn việc back ra trang trước
+        window.location.replace('../pages/dashboard.html');
     });
 
-    // --- CÁC HÀM HỖ TRỢ (HELPER FUNCTIONS) ---
-
-    // Hàm hiển thị thông báo lỗi dưới từng ô input
-    function showError(input, message) {
+    
+    // cấc hàm hỗ trợ
+    function showError(input, message){
         const group = input.parentElement;
-        let errorMsg = group.querySelector('.error-msg');
-        
-        if (!errorMsg) {
-            errorMsg = document.createElement('small');
-            errorMsg.className = 'error-msg';
-            group.appendChild(errorMsg);
-        }
-        
+        let errorMsg = group.querySelector('.error-msg') || document.createElement('small');
+
+        errorMsg.className = 'error-msg';
         errorMsg.innerText = message;
-        errorMsg.style.cssText = 'color: #e74c3c; display: block; margin-top: 5px; font-size: 12px;';
+        errorMsg.style.cssText = 'color: #e74c3c; display: block; margin-top: 5px;';
+        if (!group.querySelector('.error-msg')) group.appendChild(errorMsg);
         input.style.borderColor = '#e74c3c';
     }
 
-    // Hàm xóa toàn bộ trạng thái lỗi
-    function resetErrors() {
+    function resetErrors(){
         generalError.style.display = 'none';
-        const errorMsgs = document.querySelectorAll('.error-msg');
-        errorMsgs.forEach(m => m.style.display = 'none');
+        document.querySelectorAll('.error-msg').forEach(m => m.style.display = 'non70[e');
         emailInput.style.borderColor = '';
         passwordInput.style.borderColor = '';
+    }
+
+    function showSuccessToast(message){
+        const toast = document.getElementById('toast-container');
+        if(!toast) return;
+        toast.querySelector('.toast-message').innerText = message;
+        toast.style.display = 'flex';
+        setTimeout(() => { toast.style.display = 'none'; }, 2500);
     }
 });

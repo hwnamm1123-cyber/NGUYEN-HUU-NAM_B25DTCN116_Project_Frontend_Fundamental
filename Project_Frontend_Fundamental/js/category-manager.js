@@ -1,12 +1,8 @@
-/**
- * Quản lý Danh mục - Ecommerce System
- * Student: Nguyễn Hữu Nam - B25DTCN116
- * Chức năng: CRUD, Search, Filter Status, LocalStorage
- */
+// localStorage.clear();
 
-document.addEventListener('DOMContentLoaded', () => {
-    // --- 1. KHỞI TẠO DỮ LIỆU ---
-    // Lấy dữ liệu từ LocalStorage hoặc dùng mảng mặc định nếu trống
+// load html trước
+document.addEventListener('DOMContentLoaded', () =>{
+    //khởi tạo
     let categories = JSON.parse(localStorage.getItem('categories')) || [
         { id: 'DM001', name: 'Quần áo', status: true },
         { id: 'DM002', name: 'Kính mắt', status: false },
@@ -18,40 +14,48 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'DM008', name: 'Điện thoại', status: false }
     ];
 
-    let editId = null; // Biến tạm để biết đang thêm mới hay đang sửa
+    let editId = null; // ktra sửa
+    let idDelete = null; //ktra xóa
 
-    // DOM Elements
+    //dom
     const tableBody = document.querySelector('.data-table tbody');
     const modal = document.getElementById('modalAdd');
     const modalTitle = modal.querySelector('h2');
     const btnSubmit = modal.querySelector('.btn-submit');
     const btnAddCategory = document.querySelector('.btn-add');
-    
-    // Elements cho Search & Filter
     const searchInput = document.querySelector('.search-box input');
     const statusFilter = document.querySelector('.status-select');
 
-    // Input trong Modal
+    //đoạn thêm nhập
     const idInp = modal.querySelector('input[placeholder="Nhập mã danh mục"]');
     const nameInp = modal.querySelector('input[placeholder="Nhập tên danh mục"]');
     const radioStatus = modal.querySelectorAll('input[name="status"]');
 
-    // --- 2. HÀM HIỂN THỊ (RENDER) CÓ KÈM BỘ LỌC ---
-    function renderCategories() {
-        const searchText = searchInput.value.toLowerCase().trim();
-        const filterVal = statusFilter.value; // "Đang hoạt động", "Ngừng hoạt động", hoặc "Tất cả"
+    //đoạn xóa
+    const modalConfirn = document.querySelector('.modal-confirm-overlay');
+    const btnHuyXoa = modalConfirn.querySelector('.btn-huy');
+    const btnXacNhanXoa = modalConfirn.querySelector('.btn-xoa');
 
-        // Logic lọc kết hợp
+    // HÀM HIỂN THỊ
+    function renderCategories(){
+        //lấy giá trị
+        const searchText = searchInput.value.toLocaleLowerCase().trim();
+        const filterVal = statusFilter.value;
+
+        //lọc trạng thái
         const filteredData = categories.filter(c => {
-            const matchName = c.name.toLowerCase().includes(searchText);
+            const matchName = c.name.toLocaleLowerCase().includes(searchText);
+
+            //kiểm tra trạng thái
             let matchStatus = true;
-            
-            if (filterVal === "Đang hoạt động") matchStatus = (c.status === true);
-            else if (filterVal === "Ngừng hoạt động") matchStatus = (c.status === false);
-            
-            return matchName && matchStatus;
+            if(filterVal === "Đang hoạt động") matchStatus = (c.status === true);
+            else if(filterVal === "Ngừng hoạt động") matchStatus = (c.status === false);
+
+            //return
+            return matchName && matchStatus
         });
 
+        //láy gtri html
         tableBody.innerHTML = '';
         filteredData.forEach(item => {
             const tr = document.createElement('tr');
@@ -64,19 +68,55 @@ document.addEventListener('DOMContentLoaded', () => {
                     </span>
                 </td>
                 <td class="actions">
-                    <i onclick="deleteCategory('${item.id}')"><img src="../assets/icons/ThungRac.png" width="25px" style="cursor:pointer"></i>
-                    <i onclick="openEditCategory('${item.id}')"><img src="../assets/icons/ButChi.png" width="25px" style="cursor:pointer"></i>
+                    <i onclick="deleteCategory('${item.id}', '${item.name}')">
+                        <img src="../assets/icons/ThungRac.png" width="25px" style="cursor:pointer">
+                    </i>
+                    <i onclick="openEditCategory('${item.id}')">
+                        <img src="../assets/icons/ButChi.png" width="25px" style="cursor:pointer">
+                    </i>
                 </td>
             `;
+
             tableBody.appendChild(tr);
         });
+    };
+
+
+    // CHỨC NĂNG XÓA
+    window.deleteCategory = (id, name) => {
+        idDelete = id;
+
+        //ẩn hiện hộp thoại xác nhận
+        const nameStrong = modalConfirn.querySelector('.-message modalstrong');
+        if(nameStrong) nameStrong.innerText = name;
+        modalConfirn.style.display = 'flex';
+    };
+
+    btnXacNhanXoa.onclick = () => {
+        if(idDelete){
+            //lọc
+            categories = categories.filter(c => c.id !== idDelete);
+            //lưu vào local
+            localStorage.setItem('categories', JSON.stringify(categories));
+
+            modalConfirn.setItem.display = 'none'
+            renderCategories();
+
+            if (typeof showSuccessToast === "function"){
+                showSuccessToast("Xóa danh mục thành công");
+            }
+
+            idDelete = null;
+        }
+    };
+
+    btnHuyXoa.onclick = () => {
+        modalConfirn.style.display = 'none';
+        idDelete = null;
     }
 
-    // --- 3. XỬ LÝ SỰ KIỆN TÌM KIẾM & LỌC ---
-    searchInput.addEventListener('input', renderCategories);
-    statusFilter.addEventListener('change', renderCategories);
 
-    // --- 4. XỬ LÝ MODAL (MỞ/ĐÓNG) ---
+    // CHỨC NĂNG THÊM VÀ SỬA
     btnAddCategory.onclick = () => {
         editId = null;
         modalTitle.innerText = "Thêm mới danh mục";
@@ -94,70 +134,62 @@ document.addEventListener('DOMContentLoaded', () => {
         modalTitle.innerText = "Cập nhật danh mục";
         btnSubmit.innerText = "Lưu thay đổi";
         idInp.value = category.id;
-        idInp.disabled = true; // Không cho sửa mã khi đang cập nhật
+        idInp.disabled = true;
         nameInp.value = category.name;
-        
-        // Đổ trạng thái vào radio
-        if (category.status) radioStatus[0].checked = true;
-        else radioStatus[1].checked = true;
+        category.status ? radioStatus[0].checked = true : radioStatus[1].checked = true;
 
         modal.style.display = 'flex';
     };
 
-    const closeModal = () => {
-        modal.style.display = 'none';
-        resetErrors();
-    };
-
-    document.getElementById('btnCloseIcon').onclick = closeModal;
-    document.getElementById('btnCancel').onclick = closeModal;
-
-    // --- 5. LƯU DỮ LIỆU (THÊM HOẶC SỬA) ---
     btnSubmit.onclick = () => {
-        resetErrors();
-        let isValid = true;
-
-        // Validate
-        if (!idInp.value.trim()) { showError(idInp, "Mã không được để trống"); isValid = false; }
-        if (!nameInp.value.trim()) { showError(nameInp, "Tên không được để trống"); isValid = false; }
-
-        if (isValid) {
-            const currentStatus = radioStatus[0].checked; // True nếu là "Đang hoạt động"
-            const categoryData = {
-                id: idInp.value.trim(),
-                name: nameInp.value.trim(),
-                status: currentStatus
-            };
-
-            if (editId) {
-                // Chế độ Sửa
-                const index = categories.findIndex(c => c.id === editId);
-                categories[index] = categoryData;
-                alert("Cập nhật thành công!");
-            } else {
-                // Chế độ Thêm mới
-                if (categories.some(c => c.id === categoryData.id)) {
-                    showError(idInp, "Mã danh mục đã tồn tại!");
-                    return;
-                }
-                categories.push(categoryData);
-                alert("Thêm mới thành công!");
-            }
-
-            localStorage.setItem('categories', JSON.stringify(categories));
-            renderCategories(); // Cập nhật lại bảng
-            closeModal();
+        resetErrors() //dọn tbao cũ
+        if (!idInp.value.trim() || !nameInp.value.trim()){
+            if(!idInp.value.trim()) showError(idInp, "Mã không được để trống");
+            if(!nameInp.vale.trim()) showError(nameInp, "Tên không được để trống");
+            return;
         }
+
+        const categoryData = {
+            id: idInp.value.trim(),
+            name: nameInp.value.trim(),
+            status: radioStatus[0].checked
+        };
+
+        if (editId){
+            const index = categories.findIndex(c => c.id === editId);
+            categories[index] = categoryData;
+        } else {
+            if (categories.some(s => c.id === categoryData.id)){
+                showSuccessToast(idInp, "Mã danh mục đã tồn tại!");
+                return;
+            } 
+            categories.push(categoryData);
+            showSuccessToast('Cập nhật thành công!');
+        }
+
+        localStorage.setItem('categories', JSON.stringify(categories));
+        renderCategories();
+        closeModal();
     };
 
-    // --- CÁC HÀM PHỤ TRỢ ---
-    function showError(input, msg) {
+
+    // CÁC HÀM HỖ TRỢ
+
+    // đóng của sổ
+    const closeModal = () => {
+        modal.style.display = "none";
+        resetErrors();
+        editId = null;
+    };
+
+    //hiện tbao lỗi
+    function showError(input, msg){
         input.style.borderColor = '#ff4d4f';
         const err = document.createElement('small');
         err.className = 'err-msg';
         err.innerText = msg;
         err.style.color = '#ff4d4f';
-        err.style.fontSize = '12px';
+        //có thể sử dụng parentElement
         input.parentNode.appendChild(err);
     }
 
@@ -166,23 +198,37 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.querySelectorAll('input').forEach(el => el.style.borderColor = '#ddd');
     }
 
+    //clea form khi nhập đúng
     function clearForm() {
         idInp.value = '';
         nameInp.value = '';
         radioStatus[0].checked = true;
     }
 
-    // Hiển thị dữ liệu lần đầu
+    //hiện thị tbao
+    function showSuccessToast(message){
+        const toast = document.getElementById('toast-container');
+        if(!toast){
+            return;
+        } 
+
+        toast.querySelector(".toast-message").innerText = message;
+        toast.style.display = 'flex';
+
+        //cài thời gian xuất hiện tbao
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 2500);
+    }
+    
+
+    //các sk
+    searchInput.addEventListener('input', renderCategories);
+    statusFilter.addEventListener('change', renderCategories);
+
+    document.getElementById('btnCloseIcon').onclick = closeModal;
+    document.getElementById('btnCancel').onclick = closeModal;
+
+    //chạy
     renderCategories();
 });
-
-// --- 6. XỬ LÝ XÓA (GLOBAL) ---
-window.deleteCategory = (id) => {
-    if (confirm(`Bạn có chắc chắn muốn xóa danh mục ${id}?`)) {
-        let categories = JSON.parse(localStorage.getItem('categories')) || [];
-        categories = categories.filter(c => c.id !== id);
-        localStorage.setItem('categories', JSON.stringify(categories));
-        // Load lại trang để cập nhật giao diện nhanh nhất
-        location.reload();
-    }
-};

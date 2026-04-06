@@ -60,7 +60,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <!-- <tr>
                             <td><b>DM001</b></td>
                             <td><strong>Quần áo</strong></td>
                             <td><span class="status active">● Đang hoạt động</span></td>
@@ -131,7 +131,7 @@
                                 <i><img src="../assets/icons/ThungRac.png" width="25px"></i>
                                 <i><img src="../assets/icons/ButChi.png" width="25px"></i>
                             </td>
-                        </tr>
+                        </tr> -->
                     </tbody>
                 </table>
 
@@ -148,6 +148,41 @@
             </section>
         </main>
     </div>
+
+    <!-- xac nhan xóa -->
+     <div class="modal-confirm-overlay">
+        <div class="modal-confirm-content">
+            <div class="alert-icon">
+                <i><img src="../assets/icons/ChamThan.png" style="height: 52px; width: 52;"></i>
+            </div>
+
+            <h2 class="modal-title">Xác nhận</h2>
+
+            <p class="modal-message">
+                Bạn có chắc chắn muốn xóa sản phẩm <strong></strong> khỏi hệ thống không?
+            </p>
+
+            <div class="modal-actions">
+                <button class="btn-huy">Hủy</button>
+                <button class="btn-xoa">Xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thong bao -->
+    <div id="toast-container" class="toast-overlay">
+        <div class="toast-content success">
+            <div class="toast-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="toast-body">
+                <h3 class="toast-title">Thành công</h3>
+                <p class="toast-message">Xóa sản phẩm thành công</p>
+            </div>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+
 
     <div class="modal-overlay" id="modalAdd">
         <div class="modal-content"> <div class="modal-header">

@@ -451,3 +451,39 @@ body {
 .links-col ul li a:hover {
     color: #fff;
 }
+
+/* --- 5. LOG IN DROPDOWN --- */
+.user-dropdown {
+    position: relative; /* Để menu con bám theo avatar */
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+.login-menu {
+    position: absolute;
+    top: 66px; /* Khoảng cách từ avatar xuống */
+    right: 120px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 240px;
+    display: none; /* Ẩn mặc định */
+    z-index: 100;
+}
+
+.login-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+/* Class này dùng để JS bật menu lên */
+.login-menu.show {
+    display: block;
+}

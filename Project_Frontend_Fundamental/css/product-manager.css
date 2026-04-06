@@ -446,3 +446,154 @@ body {
 .btn-cancel:hover { background: #fafafa; }
 .btn-submit:hover { background: var(--primary-hover); }
 
+/* Container chính của Modal */
+.modal-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4); /* Nền tối phía sau */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-confirm-content {
+    background: #fff;
+    width: 450px;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* Tiêu đề và văn bản */
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 12px;
+}
+
+.modal-message {
+    font-size: 15px;
+    color: #595959;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #f0f0f0; /* Đường kẻ mờ trong ảnh */
+    padding-bottom: 20px;
+}
+
+.modal-message strong {
+    color: #262626;
+    font-weight: 600;
+}
+
+
+/* xác nhận xóa */
+
+.modal-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-confirm-overlay.active { display: flex; }
+
+/* Khu vực nút bấm */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end; /* Đẩy nút sang phải */
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.modal-confirm-content {
+    height: 288px;
+    width: 500px;
+}
+
+.btn-huy, .btn-xoa {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Nút Hủy */
+.btn-huy {
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    color: #262626;
+}
+
+.btn-huy:hover {
+    border-color: #40a9ff;
+    color: #40a9ff;
+}
+
+/* Nút Xóa */
+.btn-xoa {
+    background: #e3342f; /* Màu đỏ đậm */
+    border: none;
+    color: #fff;
+}
+
+.btn-xoa:hover {
+    background: #cc2a25;
+}
+
+.toast-overlay {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: none;
+}
+
+.toast-content.success {
+    background-color: #2b3648; /* Màu nền tối như hình image_c854ea.png */
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.toast-icon {
+    background-color: #00d26a; /* Màu xanh của icon success */
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.toast-message {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #cbd5e0;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #718096;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 20px;
+}
