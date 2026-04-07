@@ -1,8 +1,8 @@
-// localStorage.clear()
+// localStorage.clear();
+
 
 document.addEventListener('DOMContentLoaded', () => {
-    // --- 1. KHỞI TẠO DỮ LIỆU BAN ĐẦU ---
-    // Lấy dữ liệu từ LocalStorage, nếu chưa có thì dùng mảng mẫu mặc định
+   //ktao
     let products = JSON.parse(localStorage.getItem('products')) || [
         { id: 'SP001', name: 'Iphone 12 Pro', category: 'Điện thoại', price: 12000000, stock: 10, discount: 0, status: true, image: '', description: '' },
         { id: 'SP002', name: 'Samsung Galaxy X20', category: 'Điện thoại', price: 21000000, stock: 100, discount: 5, status: false, image: '', description: '' },
@@ -14,52 +14,77 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'SP008', name: 'Samsung S20 Ultra', category: 'Điện thoại', price: 30000000, stock: 15, discount: 2, status: false, image: '', description: '' }
     ];
 
-    // Biến tạm để lưu ID khi đang thực hiện Sửa hoặc Xóa
+    let currentPage = 1;
+    const itemsPerPage = 5; //số sp 1 trang
     let editId = null; 
     let idDelete = null;
+    let sortType = 'default'; // default | asc | desc
 
-    // --- 2. TRUY XUẤT CÁC THÀNH PHẦN GIAO DIỆN (DOM) ---
-    const productTableBody = document.getElementById('list-products'); // Thân bảng hiển thị SP
-    const modal            = document.getElementById('productModal');  // Cửa sổ Thêm/Sửa
-    const modalTitle       = modal.querySelector('h2');               // Tiêu đề Modal
-    const btnSubmit        = modal.querySelector('.btn-submit');      // Nút Lưu/Thêm
-    const btnAddProduct    = document.querySelector('.btn-add');      // Nút mở Modal thêm mới
-    const searchInput      = document.querySelector('.search-box input'); // Ô tìm kiếm
-    const statusFilter     = document.getElementById('statusFilter');     // Thanh lọc trạng thái (MỚI)
-    
-    // Modal xác nhận xóa
-    const modalConfirm     = document.querySelector('.modal-confirm-overlay');
-    const btnHuyXoa        = modalConfirm.querySelector('.btn-huy');
-    const btnXacNhanXoa    = modalConfirm.querySelector('.btn-xoa');
+    // dom
+    const productTableBody = document.getElementById('list-products');
+    const paginationContainer = document.querySelector('.pagination');
+    const modal = document.getElementById('productModal');
+    const modalTitle = modal.querySelector('h2');
+    const btnSubmit = modal.querySelector('.btn-submit');
+    const btnAddProduct = document.querySelector('.btn-add');
+    const searchInput = document.querySelector('.search-box input');
+    const statusFilter = document.getElementById('statusFilter');
+    const modalConfirm = document.querySelector('.modal-confirm-overlay');
+    const btnHuyXoa = modalConfirm.querySelector('.btn-huy');
+    const btnXacNhanXoa = modalConfirm.querySelector('.btn-xoa');
+    const sortNameBtn = document.getElementById('sortName');
 
-    // Các ô nhập liệu trong Form
-    const idInp       = modal.querySelector('input[placeholder="Nhập mã sản phẩm"]');
-    const nameInp     = modal.querySelector('input[placeholder="Nhập tên sản phẩm"]');
+    //fr input
+    const idInp = modal.querySelector('input[placeholder="Nhập mã sản phẩm"]');
+    const nameInp = modal.querySelector('input[placeholder="Nhập tên sản phẩm"]');
     const categoryInp = modal.querySelector('select');
-    const priceInp    = modal.querySelector('input[placeholder="10.000.000"]');
-    const stockInp    = modal.querySelector('input[type="number"]');
+    const priceInp = modal.querySelector('input[placeholder="10.000.000"]');
+    const stockInp = modal.querySelector('input[type="number"]');
     const discountInp = modal.querySelectorAll('input[type="number"]')[1];
-    const imageInp    = modal.querySelector('input[value*="http"]');
-    const descInp     = modal.querySelector('textarea');
+    const imageInp = modal.querySelector('input[value*="http"]');
+    const descInp = modal.querySelector('textarea');
     const statusRadios = modal.querySelectorAll('input[name="p-status"]');
 
-    // --- 3. HÀM HIỂN THỊ (RENDER) CẬP NHẬT LOGIC LỌC ---
+    //hàm hiển thị
     function renderProducts() {
-        const query = searchInput.value.toLowerCase().trim(); // Lấy chữ đang tìm kiếm
-        const filterStatus = statusFilter ? statusFilter.value : 'all'; // Lấy trạng thái đang lọc
+        const query = searchInput.value.toLowerCase().trim();
+        const filterStatus = statusFilter ? statusFilter.value : 'all';
 
-        // Lọc dữ liệu dựa trên cả Tìm kiếm và Trạng thái
+        //lọc
         const filteredData = products.filter(p => {
             const matchName = p.name.toLowerCase().includes(query);
             let matchStatus = true;
-            if (filterStatus === 'active') matchStatus = p.status === true;
-            if (filterStatus === 'inactive') matchStatus = p.status === false;
-            
+            if (filterStatus === 'active'){
+                matchStatus = p.status === true;
+            }
+
+            if (filterStatus === 'inactive'){
+                matchStatus = p.status === false;
+            }
+
             return matchName && matchStatus;
         });
 
-        productTableBody.innerHTML = ''; // Xóa trắng bảng cũ trước khi vẽ lại
-        filteredData.forEach(item => {
+
+        //sắp xếp
+        if (sortType === 'asc') {
+            filteredData.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (sortType === 'desc') {
+            filteredData.sort((a, b) => b.name.localeCompare(a.name));
+        }
+
+        // phân trag
+        const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+        if (currentPage > totalPages && totalPages > 0){
+            currentPage = totalPages;
+        }
+        
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const paginatedData = filteredData.slice(startIndex, startIndex + itemsPerPage);
+
+        //vẽ bảng
+        productTableBody.innerHTML = '';
+        paginatedData.forEach(item => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><b>${item.id}</b></td>
@@ -83,104 +108,97 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             productTableBody.appendChild(tr);
         });
+
+        //nút phân trang
+        renderPagination(totalPages);
     }
 
-    // --- 4. QUẢN LÝ MODAL (MỞ/ĐÓNG/RESET) ---
-    const openModal = () => { modal.style.display = 'flex'; };
-    
-    const closeModal = () => { 
-        modal.style.display = 'none'; 
-        resetModalErrors(); // Xóa vết đỏ thông báo lỗi
-        clearForm();        // Xóa trắng dữ liệu ô nhập
-        idInp.disabled = false; // Mở khóa ID cho lần thêm sau
-        editId = null; 
+    sortNameBtn.onclick = () => {
+        // def - asc - desc - def
+        if (sortType === 'default'){
+            sortType = 'asc';
+            sortNameBtn.querySelector('i').className = 'fa-solid fa-arrow-up-a-z'; //đổi icon tăng
+        } else if (sortType === 'asc'){
+            sortType = 'desc';
+            sortNameBtn.querySelector('i').className = 'fa-solid fa-arrow-down-z-a'; // đổi icon giảm
+        } else {
+            sortType = 'default';
+            sortNameBtn.querySelector('i').className = 'fa-solid fa-sort'; //mddinh
+        }
+
+        currentPage = 1; //về trang 1 khi sx
+        renderProducts(); //vẽ lại bảng
     };
 
-    // --- 5. LOGIC THÊM & SỬA ---
-    btnAddProduct.onclick = () => {
-        editId = null; // Chắc chắn là đang thêm mới
-        modalTitle.innerText = "Thêm mới sản phẩm";
-        btnSubmit.innerText = "Thêm";
-        openModal();
-    };
 
-    // Hàm mở modal sửa (được gắn vào window để gọi từ HTML)
-    window.openEditModal = (id) => {
-        editId = id; 
-        const p = products.find(p => p.id === id); // Tìm SP trong mảng
-        if (!p) return;
+    //hàm vẽ nút phân trang
+    function renderPagination(totalPages){
+        if (!paginationContainer){
+            return;
+        }
+        paginationContainer.innerHTML = '';
 
-        modalTitle.innerText = "Cập nhật sản phẩm";
-        btnSubmit.innerText = "Lưu thay đổi";
-        
-        // Đổ dữ liệu cũ vào các ô Input
-        idInp.value = p.id;
-        idInp.disabled = true; // Không cho sửa ID
-        nameInp.value = p.name;
-        categoryInp.value = p.category || "Điện thoại";
-        priceInp.value = p.price;
-        stockInp.value = p.stock;
-        discountInp.value = p.discount || 0;
-        imageInp.value = p.image || "";
-        descInp.value = p.description || "";
-        p.status ? statusRadios[0].checked = true : statusRadios[1].checked = true;
+        if (totalPages <= 1){
+            return;
+        }
 
-        openModal();
-    };
+        const btnPrev = document.createElement('button');
+        btnPrev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+        btnPrev.disabled = currentPage === 1;
 
-    // Khi nhấn nút XÁC NHẬN trong Modal Thêm/Sửa
-    btnSubmit.onclick = () => {
-        resetModalErrors();
-        let isValid = true;
-        // Kiểm tra trống
-        if (!idInp.value.trim()) { showError(idInp, "Mã không được trống"); isValid = false; }
-        if (!nameInp.value.trim()) { showError(nameInp, "Tên không được trống"); isValid = false; }
+        btnPrev.onclick = () => {
+            currentPage--; 
+            renderProducts(); 
+        };
 
-        if (isValid) {
-            const productData = {
-                id: idInp.value.trim(),
-                name: nameInp.value.trim(),
-                category: categoryInp.value,
-                price: Number(priceInp.value),
-                stock: Number(stockInp.value),
-                discount: Number(discountInp.value),
-                status: statusRadios[0].checked, // true nếu chọn nút 1
-                image: imageInp.value,
-                description: descInp.value
-            };
+        paginationContainer.appendChild(btnPrev);
 
-            if (editId) {
-                // Logic Cập nhật
-                const index = products.findIndex(p => p.id === editId);
-                products[index] = productData;
-                showSuccessToast("Cập nhật thành công!");
-            } else {
-                // Logic Thêm mới (Kiểm tra trùng ID)
-                if(products.some(p => p.id === productData.id)) {
-                    showError(idInp, "Mã sản phẩm đã tồn tại!");
-                    return;
-                }
-                products.push(productData);
-                showSuccessToast("Thêm mới thành công!");
+        for (let i = 1; i <= totalPages; i++){
+            const btnPage = document.createElement('button');
+            btnPage.innerText = i
+            if (i === currentPage){
+                btnPage.classList.add('active');
             }
 
-            saveData(); // Lưu vào LocalStorage
-            renderProducts(); // Vẽ lại bảng
-            closeModal();
-        }
-    };
+            btnPage.onclick = () => { 
+                currentPage = i; 
+                renderProducts(); 
+            };
 
-    // --- 6. LOGIC XÓA ---
+            paginationContainer.appendChild(btnPage);
+        }
+
+        const btnNext = document.createElement('button');
+        btnNext.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+        btnNext.disabled = currentPage === totalPages;
+
+        btnNext.onclick = () => { 
+            currentPage++; 
+            renderProducts();
+        };
+        paginationContainer.appendChild(btnNext);
+    }
+
+    //chặn xóa khi còn 1 sp
     window.prepareDelete = (id, name) => {
+        if (products.length <= 1){
+            showSuccessToast('Bạn không thể xóa sản phẩm cuối cùng!');
+            return;
+        }
+
         idDelete = id;
+        
         const nameStrong = modalConfirm.querySelector('strong');
-        if (nameStrong) nameStrong.innerText = name;
+        if (nameStrong){
+            nameStrong.innerText = name;
+        }
+
         modalConfirm.style.display = 'flex';
     };
 
     btnXacNhanXoa.onclick = () => {
-        if (idDelete) {
-            products = products.filter(p => p.id !== idDelete); // Lọc bỏ SP cần xóa
+        if (idDelete){
+            products = products.filter(p => p.id !== idDelete);
             saveData();
             modalConfirm.style.display = 'none';
             renderProducts();
@@ -189,29 +207,118 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // --- 7. CÁC HÀM TIỆN ÍCH (HELPERS) ---
-    function saveData() {
+    //thếm sửa
+    const openModal = () => { 
+        modal.style.display = 'flex';
+    };
+    
+    const closeModal = () => { 
+        modal.style.display = 'none'; 
+        resetModalErrors();
+        clearForm();
+        idInp.disabled = false;
+        editId = null; 
+    };
+
+    btnAddProduct.onclick = () => {
+        editId = null;
+        modalTitle.innerText = "Thêm mới sản phẩm";
+        btnSubmit.innerText = "Thêm";
+        openModal();
+    };
+
+    //sửa
+    window.openEditModal = (id) => {
+        editId = id; 
+        const p = products.find(p => p.id === id);
+        if (!p) {
+            return;
+        }
+
+        modalTitle.innerText = "Cập nhật sản phẩm";
+        btnSubmit.innerText = "Lưu thay đổi";
+        idInp.value = p.id;
+        idInp.disabled = true;
+        nameInp.value = p.name;
+        categoryInp.value = p.category || "Điện thoại";
+        priceInp.value = p.price;
+        stockInp.value = p.stock;
+        discountInp.value = p.discount || 0;
+        imageInp.value = p.image || "";
+        descInp.value = p.description || "";
+        p.status ? statusRadios[0].checked = true : statusRadios[1].checked = true;
+        openModal();
+    };
+
+    //thêm
+    btnSubmit.onclick = () => {
+        resetModalErrors();
+        let isValid = true;
+        if (!idInp.value.trim()){ 
+            showError(idInp, "Mã không được trống"); 
+            isValid = false; 
+        }
+
+        if (!nameInp.value.trim()){ 
+            showError(nameInp, "Tên không được trống"); 
+            isValid = false; 
+        }
+
+        if (isValid){
+            const productData = {
+                id: idInp.value.trim(),
+                name: nameInp.value.trim(),
+                category: categoryInp.value,
+                price: Number(priceInp.value),
+                stock: Number(stockInp.value),
+                discount: Number(discountInp.value),
+                status: statusRadios[0].checked,
+                image: imageInp.value,
+                description: descInp.value
+            };
+
+            if (editId){
+                const index = products.findIndex(p => p.id === editId);
+                products[index] = productData;
+                showSuccessToast("Cập nhật thành công!");
+            } else {
+                if(products.some(p => p.id === productData.id)){
+                    showError(idInp, "Mã sản phẩm đã tồn tại!");
+                    return;
+                }
+                products.push(productData);
+                showSuccessToast("Thêm mới thành công!");
+            }
+            saveData();
+            renderProducts();
+            closeModal();
+        }
+    };
+
+    //cấc hàm hỗ trợ
+    function saveData(){ 
         localStorage.setItem('products', JSON.stringify(products));
     }
 
-    function showError(input, message) {
+    function showError(input, message){
         input.style.borderColor = 'red';
         const err = document.createElement('small');
         err.className = 'error-text';
+        err.style.color = 'red';
         err.innerText = message;
-        input.closest('.form-group').appendChild(err); // Chèn lỗi vào cha của input
+        input.closest('.form-group').appendChild(err);
     }
 
-    function resetModalErrors() {
+    function resetModalErrors(){
         modal.querySelectorAll('.error-text').forEach(el => el.remove());
         modal.querySelectorAll('input').forEach(el => el.style.borderColor = '');
     }
 
-    function clearForm() {
+    function clearForm(){ 
         modal.querySelectorAll('input:not([type="radio"]), textarea').forEach(el => el.value = '');
     }
 
-    function showSuccessToast(msg) {
+    function showSuccessToast(msg){
         const toast = document.getElementById('toast-container');
         if(!toast) return;
         toast.querySelector('.toast-message').innerText = msg;
@@ -219,13 +326,23 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { toast.style.display = 'none'; }, 2000);
     }
 
-    // --- 8. GÁN SỰ KIỆN LẮNG NGHE (LISTENERS) ---
-    searchInput.addEventListener('input', renderProducts); // Tìm kiếm khi gõ
-    statusFilter?.addEventListener('change', renderProducts); // Lọc khi chọn trạng thái
+    //sk
+    searchInput.addEventListener('input', () => { 
+        currentPage = 1; 
+        renderProducts(); 
+    });
+
+    statusFilter?.addEventListener('change', () => { 
+        currentPage = 1; 
+        renderProducts(); 
+    });
+
     document.getElementById('closeModal').onclick = closeModal;
     document.getElementById('btnCancelProduct').onclick = closeModal;
-    btnHuyXoa.onclick = () => { modalConfirm.style.display = 'none'; idDelete = null; };
+    btnHuyXoa.onclick = () => { 
+        modalConfirm.style.display = 'none';
+        idDelete = null;
+    };
 
-    // Chạy render lần đầu khi vào trang
     renderProducts();
 });

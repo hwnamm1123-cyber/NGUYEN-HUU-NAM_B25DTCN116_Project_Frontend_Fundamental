@@ -1,68 +1,75 @@
+// localStorage.clear()
 
 document.addEventListener('DOMContentLoaded', () => {
-    // --- BƯỚC 0: KIỂM TRA QUYỀN TRUY CẬP (AUTH GUARD) ---
-    // Kiểm tra xem có user nào đang đăng nhập không
-    const currentUser = localStorage.getItem('currentUser');
-    
-    if (!currentUser) {
-        // Nếu chưa đăng nhập, dùng .replace để đẩy về trang login
-        // .replace sẽ ghi đè trang này trong lịch sử, khiến user không thể Back lại Dashboard
-        window.location.replace('../pages/login.html'); 
-        return; // Dừng chạy các code phía dưới
+    window.onload = () => {
+        if (!JSON.parse(localStorage.getItem("currentUser"))) {
+            window.location.replace('../pages/login.html');
+        }
     }
-
-    // --- BƯỚC 1: CHẶN QUAY LẠI TRANG CŨ (BACK BUTTON) ---
-    // Tạo một trạng thái ảo trong lịch sử trình duyệt
-    history.pushState(null, null, location.href); 
-    
-    // Mỗi khi người dùng nhấn nút "Back", ta lại đẩy họ tiến về phía trước 1 bước
-    window.onpopstate = function () {
-        history.go(1);
-    };
-
-    // --- 2. XỬ LÝ GIAO DIỆN AVATAR ---
+    //xử lí phần avt
     const avatarTrigger = document.getElementById('avatarTrigger');
     const logoutMenu = document.getElementById('logoutMenu');
-    const btnLogout = document.getElementById('btnLogout');
 
-    // Click vào Avatar để bật/tắt Menu Log out
+
+    const modalLogout = document.getElementById('modalLogout');
+    const btnHuyLogout = document.getElementById('btnHuyLogout');
+    const btnXacNhanLogout = document.getElementById('btnXacNhanLogout');
+    const btnLogout = document.getElementById('btnLogout'); // Nút trong menu avata
+
+
+    //click avt để mở menu logout
     avatarTrigger.addEventListener('click', (e) => {
-        e.stopPropagation(); // Ngăn sự kiện nổi bọt để không kích hoạt sự kiện click của document
+        e.stopPropagation(); //ngăn sự kiện nổi bọt để không kích hoạt sự kiện click của document
         logoutMenu.classList.toggle('show');
     });
 
-    // --- 3. HIỂN THỊ THÔNG BÁO ĐĂNG NHẬP THÀNH CÔNG ---
+    //hiển thị tbao đăng nhập thành công
     const isRegistered = localStorage.getItem('registerSuccess');
     if (isRegistered === 'true') {
-        showSuccessToast("Chào mừng bạn quay trở lại!");
-        // Xóa ngay tín hiệu để F5 trang không hiện lại thông báo
+        showSuccessToast("Chào mừng bạn trở lại!");
+
+        // xóa tín hiệu để f5 không hiển thị lại
         localStorage.removeItem('registerSuccess');
     }
 
-    // --- 4. ĐÓNG MENU KHI CLICK RA NGOÀI ---
-    document.addEventListener('click', () => {
+    //đóng menu khi click ra ngoài
+    document.addEventListener('click', (e) => {
         logoutMenu.classList.remove('show');
     });
 
-    // --- 5. XỬ LÝ ĐĂNG XUẤT (LOGOUT) ---
+    //xử lí đăng xuất
+    // 1. Khi nhấn nút Đăng xuất từ menu Avatar
     btnLogout.addEventListener('click', (e) => {
         e.preventDefault();
+        e.stopPropagation(); // Ngăn sự kiện click document làm đóng modal
+        modalLogout.style.display = 'flex'; // Hiện modal xác nhận
+    });
+
+    // 2. Khi nhấn nút "Hủy" trong Modal
+    btnHuyLogout.addEventListener('click', () => {
+        modalLogout.style.display = 'none'; // Đóng modal
+    });
+
+    // 3. Khi nhấn nút "Đăng xuất" (Xác nhận cuối cùng)
+    btnXacNhanLogout.addEventListener('click', () => {
+        // Xóa phiên làm việc
+        localStorage.removeItem('currentUser');
         
-        const confirmLogout = confirm("Bạn có chắc chắn muốn đăng xuất không?");
-        if (confirmLogout) {
-            // Xóa phiên làm việc hiện tại
-            localStorage.removeItem('currentUser');
-            
-            // Dùng .replace để trang Dashboard biến mất hoàn toàn khỏi lịch sử trình duyệt
-            // Giúp ngăn chặn việc đăng xuất xong vẫn nhấn Back vào lại được giao diện cũ
-            window.location.replace('../pages/login.html');
+        // Chuyển hướng triệt để
+        window.location.replace('../pages/login.html');
+    });
+
+    // 4. (Tùy chọn) Đóng modal khi click ra ngoài vùng xám
+    window.addEventListener('click', (e) => {
+        if (e.target === modalLogout) {
+            modalLogout.style.display = 'none';
         }
     });
 
-    // --- 6. HÀM HIỂN THỊ THÔNG BÁO (TOAST) ---
+    //hàm hiển thị thông báo
     function showSuccessToast(message) {
         const toast = document.getElementById('toast-container');
-        if(!toast) return;
+        if (!toast) return;
         toast.querySelector('.toast-message').innerText = message;
         toast.style.display = 'flex';
         setTimeout(() => { toast.style.display = 'none'; }, 2500);

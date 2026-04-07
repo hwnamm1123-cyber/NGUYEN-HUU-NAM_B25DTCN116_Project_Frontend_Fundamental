@@ -1,11 +1,6 @@
 // localStorage.clear()
 
 document.addEventListener('DOMContentLoaded', () => {
-    //ngăn quay lại trang đăng nhập khi đã login
-    if (localStorage.getItem('currentUser')){
-        window.location.replace('../pages/dashboard.html');
-        return;
-    }
 
     const loginForm  = document.querySelector('.login-form');
     const emailInput = document.getElementById('email');
@@ -37,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     //xóa lỗi khi người dùng bắt đầu gõ lại
-    [emailInput, passwordInput].forEarch(input => {
+    [emailInput, passwordInput].forEach(input => {
         input.addEventListener('input', () => {
             input.style.borderColor ='';
             generalError.style.display = 'none';
@@ -61,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if(!email){
                 showError(emailInput, "Email không được bỏ trống");
             }
-            if(!passwordInput){
+            if(!password){
                 showError(passwordInput, "Mật khẩu không được để trống");
             }
 
@@ -69,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         //lấy danh sách user từ local lưu từ regi
-        const users = JSON.parse(localStorage.getItem('user')) || [];
+        const users = JSON.parse(localStorage.getItem('users')) || [];
         const userFound = users.find(u => u.email === email);
 
         //kiểm tra tài khoản
@@ -106,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('registerSuccess', 'true');
 
         //dùng replace để ngăn việc back ra trang trước
-        window.location.replace('../pages/dashboard.html');
+        window.location.href = '../pages/dashboard.html';
     });
 
     
@@ -124,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function resetErrors(){
         generalError.style.display = 'none';
-        document.querySelectorAll('.error-msg').forEach(m => m.style.display = 'non70[e');
+        document.querySelectorAll('.error-msg').forEach(m => m.style.display = 'none');
         emailInput.style.borderColor = '';
         passwordInput.style.borderColor = '';
     }

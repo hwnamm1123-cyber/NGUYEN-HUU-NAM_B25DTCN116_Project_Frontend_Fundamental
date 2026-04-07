@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerForm = document.querySelector('.register-form');
 
     //ô đồng ý điều khoản
-    const inputs = registerForm.querySelectorAll('.input:not([type="checkbox"])');
+    const inputs = registerForm.querySelectorAll('input:not([type="checkbox"])');
 
     //xóa thông báo khi người dùng nhập đúng định dạng
     inputs.forEach(input => {
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         //vld các ô nhâp dl
         if (!lastName){
-            showError(inputs[0], 'Vui  lòng nhập dầy đủ họ và tên đệm');
+            showError(inputs[0], 'Vui lòng nhập đầy đủ họ tên đệm');
             isValid = false; 
         }
         if (!firstName){
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!email){
             showError(inputs[2], 'Email không được để trống');
             isValid = false;
-        } else if (!emailRegex.text(email)){
+        } else if (!emailRegex.test(email)){
             showError(inputs[2], 'Email phải đúng định dạng');
             isValid = false;
         }
@@ -59,6 +59,16 @@ document.addEventListener('DOMContentLoaded', () => {
             isValid = false;
         }
 
+
+        //đồng ý với chính sách
+        if (!termsCheckbox.checked){
+            const termsGroup = document.querySelector('.terms-group');
+            const termsError = termsGroup.querySelector('.error-msg');
+
+            termsError.innerText = 'Bạn phải đồng ý với chính sách!';
+            termsError.style.display = 'block';
+            isValid = false;
+        } 
 
         //Lưu tài khoản
         if (isValid){
@@ -75,9 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             //thêm user mới 
             const newUser = {
-                fullName: `${lastName} ${fullName}`,
+                fullName: `${lastName} ${firstName}`,
                 email: email,
-                password: password
+                password: password,
+                role: 'user', // Mặc định là user
+                status: true
             };
 
             users.push(newUser);
@@ -86,16 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
             //tạo biến cờ gửi thông báo
             localStorage.setItem('registerSuccess', 'true'); //lưu tín hiệu sử dụng khi vào trang web sau nếu true sẽ hiện thông báo đăng ký thành công
             window.location.href = '../pages/login.html';
-        }
-
-        //đồng ý với chính sách
-        if (!termsCheckbox.checked){
-            const termsGroup = document.querySelector('.terms-group');
-            const termsError = termsGroup.querySelector('.error-msg');
-
-            termsError.innerText = 'Bạn phải đồng ý với chính sách!';
-            termsError.style.display = 'block';
-            isValid = false;
         }
     });
 
