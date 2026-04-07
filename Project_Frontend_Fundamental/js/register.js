@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('users', JSON.stringify(users));
 
             //tạo biến cờ gửi thông báo
-            localStorage.setItem('registerSuccess', 'true'); //lưu tín hiệu sử dụng khi vào trang web sau nếu true sẽ hiện thông báo đăng ký thành công
+            localStorage.setItem('registerSuccess1', 'true'); //lưu tín hiệu sử dụng khi vào trang web sau nếu true sẽ hiện thông báo đăng ký thành công
             window.location.href = '../pages/login.html';
         }
     });

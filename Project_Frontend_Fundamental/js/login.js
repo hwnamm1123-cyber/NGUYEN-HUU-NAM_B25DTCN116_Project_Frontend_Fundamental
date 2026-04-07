@@ -18,10 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     //hiển thị thông báo khi chuyển từ trang đăng ký thành công
-    const isRegistered = localStorage.getItem('registerSuccess');
+    const isRegistered = localStorage.getItem('registerSuccess1');
     if (isRegistered === 'true'){
-        showSuccessToast('Đăng ký thành công! Mời bạn đăng nhặp.');
-        localStorage.removeItem('registerSuccess'); //xóa biến cờ khi f5 hoặc load lại 
+        showSuccessToast('Đăng ký thành công! Mời bạn đăng nhập');
+        localStorage.removeItem('registerSuccess1'); //xóa biến cờ khi f5 hoặc load lại 
     }
 
     //khởi tạp vùng hiển thị lỗi
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('currentUser', JSON.stringify(userFound));
 
         //biến cờ tbao chào mừng đăng nhập 
-        localStorage.setItem('registerSuccess', 'true');
+        localStorage.setItem('registerSuccess2', 'true');
 
         //dùng replace để ngăn việc back ra trang trước
         window.location.href = '../pages/dashboard.html';

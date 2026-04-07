@@ -24,12 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     //hiển thị tbao đăng nhập thành công
-    const isRegistered = localStorage.getItem('registerSuccess');
+    const isRegistered = localStorage.getItem('registerSuccess2');
     if (isRegistered === 'true') {
         showSuccessToast("Chào mừng bạn trở lại!");
 
         // xóa tín hiệu để f5 không hiển thị lại
-        localStorage.removeItem('registerSuccess');
+        localStorage.removeItem('registerSuccess2');
     }
 
     //đóng menu khi click ra ngoài
@@ -38,28 +38,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     //xử lí đăng xuất
-    // 1. Khi nhấn nút Đăng xuất từ menu Avatar
+    // ấn menu
     btnLogout.addEventListener('click', (e) => {
         e.preventDefault();
-        e.stopPropagation(); // Ngăn sự kiện click document làm đóng modal
+        // e.stopPropagation(); // Ngăn sự kiện click document làm đóng modal
         modalLogout.style.display = 'flex'; // Hiện modal xác nhận
     });
 
-    // 2. Khi nhấn nút "Hủy" trong Modal
+    // nút hủy
     btnHuyLogout.addEventListener('click', () => {
         modalLogout.style.display = 'none'; // Đóng modal
     });
 
-    // 3. Khi nhấn nút "Đăng xuất" (Xác nhận cuối cùng)
+    //khi ấn đăng xuất
     btnXacNhanLogout.addEventListener('click', () => {
-        // Xóa phiên làm việc
+        //xóa
         localStorage.removeItem('currentUser');
-        
-        // Chuyển hướng triệt để
+         //biến cờ tbao chào mừng đăng nhập 
+        localStorage.setItem('registerSuccess2', 'true');
+        //
         window.location.replace('../pages/login.html');
     });
 
-    // 4. (Tùy chọn) Đóng modal khi click ra ngoài vùng xám
+    //đóng khi ấn ra ngoài
     window.addEventListener('click', (e) => {
         if (e.target === modalLogout) {
             modalLogout.style.display = 'none';
